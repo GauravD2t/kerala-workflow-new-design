@@ -572,7 +572,7 @@ async function prepareCisFiles(caseJson, classDocs, fir) {
                 }
             }
             obj[key] = relPath;
-            if (table) await sqlUpdate(table, col, relPath, id);
+            if (table) await sqlUpdate(table, col, relPath.replace(/^\/+/, ""), id);
         } catch (e) {
             console.error('prepareCisFiles: copy failed ' + srcPath + ' -> ' + relPath + ':', e.message);
             throw e;
@@ -626,14 +626,20 @@ async function uploadCaseToCis(req) {
             // fir.cisfound=false -> POST (create); true -> PUT (update)
             var existsInCis = !!(Array.isArray(firData) && firData[0] && firData[0].cisfound);
 
-            // try {
-            //     fs.writeFileSync(path.join(__dirname, '..', 'scratch', 'cisPayload_' + (caseJson.cino || firId) + '.json'),
-            //         JSON.stringify(cisPayload, null, 2));
-            // } catch (dumpErr) { console.error('cisPayload dump failed:', dumpErr.message); }
+            
+           /* try {
+                fs.writeFileSync(path.join('/opt', 'cisPayload_' + (caseJson.cino || firId) + '.json'),
+                    JSON.stringify(cisPayload, null, 2));
+            } catch (dumpErr) { console.error('cisPayload dump failed:', dumpErr.message); }
             console.log("cisPayload,,,existsInCis................", existsInCis)
            var result;
-             var result = await DigitizationApiService.pushDigitizedEntry(cisPayload, existsInCis);
-            if (result && result.success !== false && result.status !== false) {
+           */
+           
+           
+           var result = await DigitizationApiService.pushDigitizedEntry(cisPayload, existsInCis);
+           
+           
+           if (result && result.success !== false && result.status !== false) {
                 var firupdate = "update firs set isupload=true,upload_at=NOW() where id in (" + firId + ")";
                 await new Promise(function (resolve) {
                     CIPAService.UpdateexecuteSQL(firupdate, function () { resolve(); });
@@ -790,7 +796,7 @@ function cisDocuments(cd, classDocs) {
             documentTitle: cf.documenttypename,
             description: cf.documentdesc,
             remarks: cf.documentremark,
-            documentPath: p,
+            documentPath: p.replace(/^\/+/, ""),
             advReg: null,
             advCode: null,
             filedDate: cf.documentdate,

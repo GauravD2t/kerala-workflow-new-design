@@ -307,6 +307,7 @@ webserviceController.prototype.getAllnodehierarchyforScanning = async function (
         var courtCode = crn.slice(0, 6);
         var cached = await db.MasterCache.findOne({ where: { master_name: 'docutype', courtcode: courtCode } });
         var data = (cached && Array.isArray(cached.data)) ? cached.data : [];
+        data.push({ docu_type: 6000, docu_name: 'OTHER' });
         res.send({ status: true, data: data });
     } catch (err) {
         console.error('getAllnodehierarchyforScanning error:', err);

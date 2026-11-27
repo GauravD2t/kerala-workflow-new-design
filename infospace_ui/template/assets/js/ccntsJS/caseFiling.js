@@ -1017,8 +1017,19 @@ function normalizeHistoryItem(it) {
     return it;
 }
 
+function trimDeep(v) {
+    if (typeof v === 'string') return v.trim();
+    if (Array.isArray(v)) return v.map(trimDeep);
+    if (v && typeof v === 'object') {
+        var out = {};
+        Object.keys(v).forEach(function (k) { out[k] = trimDeep(v[k]); });
+        return out;
+    }
+    return v;
+}
+
 function populateFromExternal(data) {
-    data = data || {};
+    data = trimDeep(data || {});
     cisfound = true;
 
     fillPrefix('cf_cd_', CASE_FIELDS, data.caseDetails || {});

@@ -1,7 +1,7 @@
 module.exports = {
     development: {
         host: "localhost",
-        port: "1339",
+        port: "1337",
         digitizationApi: {
             baseUrl: "https://staging-dcms.keralacourts.in/",
             username: "digitizationIM",
@@ -23,7 +23,8 @@ module.exports = {
     { courtCode: "KLER71", courtName: "Judicial First class Magistrate Court (NI Act) Ernakulam" },
     { courtCode: "KLER68", courtName: "Judicial First class Magistrate Court IX Ernakulam" },
     { courtCode: "KLER66", courtName: "Judicial First class Magistrate Court VIII Ernakulam" },
-    
+    { courtCode: "KLAL15", courtName: "Addl MACT, Mavelikkara" },
+
   ]
         }
     }
